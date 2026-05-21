@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light fallback (unused while dark is default) */
+    --background: 0 0% 100%;
+    --foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --primary: 262 83% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --accent: 262 60% 92%;
+    --accent-foreground: 262 83% 30%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 48 96% 89%;
+    --ring: 262 83% 65%;
+    --radius: 0.5rem;
+  }
+
+  /* Dark purple theme — active by default via class="dark" on <html> */
+  .dark {
+    --background: 256 30% 7%;        /* #0e0b18 deep dark purple */
+    --foreground: 260 20% 92%;       /* #edeaf5 near-white lavender */
+
+    --muted: 256 25% 14%;            /* #1c1830 dark muted purple */
+    --muted-foreground: 258 15% 60%; /* #9490ae soft grey-purple */
+
+    --popover: 256 28% 10%;          /* #130f21 */
+    --popover-foreground: 260 20% 92%;
+
+    --card: 256 28% 11%;             /* #151124 slightly lighter than bg */
+    --card-foreground: 260 20% 92%;
+
+    --border: 256 22% 20%;           /* #271f3d subtle purple border */
+    --input: 256 22% 18%;
+
+    --primary: 262 83% 68%;          /* #9b72f5 bright violet */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 256 25% 18%;
+    --secondary-foreground: 260 20% 85%;
+
+    --accent: 256 30% 20%;           /* hover accent */
+    --accent-foreground: 260 20% 92%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 48 96% 89%;
+
+    --ring: 262 83% 68%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
+  html, body, #root { height: 100%; }
+}
+
+/* Type badges — dark-friendly */
+.type-task        { @apply bg-blue-900/60   text-blue-200; }
+.type-deliverable { @apply bg-violet-900/60 text-violet-200; }
+.type-note        { @apply bg-slate-700/60  text-slate-200; }
+.type-idea        { @apply bg-amber-900/50  text-amber-200; }
+.type-reference   { @apply bg-teal-900/50   text-teal-200; }
