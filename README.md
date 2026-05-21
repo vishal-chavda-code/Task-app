@@ -10,10 +10,15 @@ A local-only personal task tracker: JIRA-style kanban + Gantt + cross-project po
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e .
+cd frontend; npm install; cd ..
 
-# run
-uvicorn app.main:app --reload
+# run (builds the frontend, then starts the backend)
+.\dev.ps1
 ```
+
+`dev.ps1` always rebuilds the SPA bundle before starting uvicorn so source changes
+take effect on the next reopen. If you only changed Python, you can also run
+`uvicorn app.main:app --reload` directly.
 
 Open http://localhost:8000.
 
