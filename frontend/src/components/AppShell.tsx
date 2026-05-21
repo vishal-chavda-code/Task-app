@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { Inbox, ListChecks, FolderKanban, GanttChartSquare, MessageSquare } from "lucide-react";
 import { useHealth } from "@/hooks/useHealth";
 import { cn } from "@/lib/utils";
@@ -14,6 +14,8 @@ const NAV = [
 export function AppShell() {
   const { data: health } = useHealth();
   const aiOff = health && health.ai_status !== "enabled";
+  const location = useLocation();
+  const isFullBleed = location.pathname.startsWith("/gantt");
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-muted/30">
@@ -48,10 +50,16 @@ export function AppShell() {
           </div>
         )}
       </aside>
-      <main className="flex-1 overflow-y-auto">
-        <div className="max-w-5xl mx-auto px-6 py-6">
+      <main className="flex-1 overflow-hidden">
+        {isFullBleed ? (
           <Outlet />
-        </div>
+        ) : (
+          <div className="h-full overflow-y-auto">
+            <div className="mx-auto max-w-5xl px-6 py-6">
+              <Outlet />
+            </div>
+          </div>
+        )}
       </main>
     </div>
   );
